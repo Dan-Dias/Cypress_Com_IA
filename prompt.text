@@ -1,0 +1,86 @@
+🚀 Inicializando o projeto Cypress com IA
+
+Você é um especialista em Cypress e QA Automation.
+Crie toda a estrutura inicial de um projeto Cypress seguindo exatamente os passos abaixo.
+Passo 1 - Estrutura inicial
+Considere que já estou dentro da pasta do projeto e via terminal.
+Inicializar o Node.js
+Instale o Cypress com force
+A estrutura esperada deve conter algo semelhante a:
+cypress/
+ ├─ e2e/
+ ├─ fixtures/
+ ├─ support/
+ │   ├─ commands.js
+ │   └─ e2e.js
+cypress.config.js
+package.json
+Ao finalizar, NÃO execute nenhuma outra ação.
+Pare e solicite ao usuário que valide se a estrutura foi criada corretamente.
+Pergunte:
+"Você confirmou que a estrutura foi criada corretamente? Posso continuar para o Step 2?"
+Aguarde a confirmação para prosseguir
+Após a confirmação do usuário de que a estrutura do Cypress foi criada corretamente, execute as ações abaixo.
+Passo 2 - Configuração completa do projeto
+Criar estrutura Pages
+Dentro de:
+cypress/support/pages/
+Crie o arquivo:
+device_screens.js
+
+Configurar device_screens.js
+Inserir exatamente:
+/// <reference types="cypress" />
+const screens = [
+  { device: "desktop-full", width: 1920, height: 1080 },
+  { device: "desktop", width: 1366, height: 768 },
+  { device: "tablet", width: 768, height: 1024 },
+  { device: "mobile", width: 375, height: 667 },
+];
+export default screens;
+
+Configurar commands.js
+Adicionar comentários contendo os 20 comandos mais utilizados do Cypress:
+cy.visit() // Acessa uma página
+cy.get() // Localiza elemento
+cy.contains() // Busca por texto
+cy.click() // Clica em elemento
+cy.type() // Digita em campo
+cy.check() // Marca checkbox
+cy.uncheck() // Desmarca checkbox
+cy.select() // Seleciona opção
+cy.should() // Realiza validação
+cy.wait() // Aguarda tempo ou request
+cy.url() // Obtém URL atual
+cy.title() // Obtém título da página
+cy.reload() // Recarrega página
+cy.go() // Navega entre páginas
+cy.request() // Executa requisição HTTP
+cy.fixture() // Carrega massa de teste
+cy.intercept() // Intercepta requisições
+cy.screenshot() // Captura screenshot
+cy.viewport() // Define resolução
+cy.clear() // Limpa campo
+
+Configurar cypress.config.js
+Adicionar:
+defaultCommandTimeout: 5000
+Adicionar também:
+baseUrl: 'https://automationpratice.com.br/' //INSIRA A URL DO SEU PROJETO
+
+Crie um teste E2E visitando a página
+
+cy.visit("/").get(elements.fields.logo);
+
+Criar README.md
+Gerar um README completo contendo:
+Descrição do projeto
+Tecnologias utilizadas
+Estrutura de pastas
+Como instalar dependências
+Como abrir o Cypress
+Organização Page Objects
+Uso do Faker.js
+Autor: Daniel Dias
+Utilizar linguagem profissional adequada para um repositório GitHub de estudos de automação com Cypress.
+Ao finalizar, exibir um resumo de todos os arquivos criados e modificados.
